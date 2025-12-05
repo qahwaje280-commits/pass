@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الوحدة الأولى: النصوص القرائية - GET THE MESSAGE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .contact-info {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+        
+        .passages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .passage-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #4a6491;
+        }
+        
+        .passage-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .passage-title {
+            color: #2c3e50;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .passage-title-text {
+            display: flex;
+            align-items: center;
+        }
+        
+        .passage-title-text::before {
+            content: "📘";
+            margin-left: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .listen-btn {
+            background-color: #4a6491;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .listen-btn:hover {
+            background-color: #2c3e50;
+        }
+        
+        .listen-btn.playing {
+            background-color: #d35400;
+        }
+        
+        .pages {
+            background-color: #eef5ff;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            color: #4a6491;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        
+        .text-content {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 1.7;
+            border-right: 3px solid #e0e7ff;
+            position: relative;
+        }
+        
+        .questions-section {
+            background-color: #fff8f0;
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 3px solid #ffd8b2;
+        }
+        
+        .questions-title {
+            color: #d35400;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .questions-title-text {
+            display: flex;
+            align-items: center;
+        }
+        
+        .questions-title-text::before {
+            content: "❓";
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .question-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .question-item:last-child {
+            border-bottom: none;
+        }
+        
+        .question-text {
+            margin-bottom: 10px;
+        }
+        
+        .question-number {
+            background-color: #4a6491;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        .answer-btn {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            margin-top: 5px;
+        }
+        
+        .answer-btn:hover {
+            background-color: #219653;
+        }
+        
+        .answer-content {
+            background-color: #e9f7ef;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-right: 3px solid #27ae60;
+            display: none;
+        }
+        
+        .answer-content.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .controls-section {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .controls-title {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .controls-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            background-color: #4a6491;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .control-btn:hover {
+            background-color: #2c3e50;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            background-color: #4a6491;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .nav-btn:hover {
+            background-color: #2c3e50;
+        }
+        
+        .passage-navigation {
+            position: sticky;
+            top: 20px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+        
+        .nav-list {
+            list-style-type: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .nav-item {
+            background-color: #eef5ff;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .nav-link {
+            display: block;
+            padding: 10px 20px;
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: #4a6491;
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-list {
+                flex-direction: column;
+            }
+            
+            .passage-card {
+                padding: 20px 15px;
+            }
+            
+            .passage-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .questions-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>الوحدة الأولى: GET THE MESSAGE</h1>
+        <div class="subtitle">النصوص القرائية (Passages)</div>
+        <div class="contact-info">
+            المعلم: محمود عوني | هاتف: 0799808545 | High Note 2008
+        </div>
+    </header>
+    
+    <div class="passage-navigation">
+        <h2 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">التنقل بين النصوص</h2>
+        <ul class="nav-list">
+            <li class="nav-item"><a href="#passage1" class="nav-link">Messaging through time</a></li>
+            <li class="nav-item"><a href="#passage2" class="nav-link">Making Contact</a></li>
+            <li class="nav-item"><a href="#passage3" class="nav-link">Regulated AI is Good for Children</a></li>
+            <li class="nav-item"><a href="#passage4" class="nav-link">The Next Lingua Franca</a></li>
+        </ul>
+    </div>
+    
+    <div class="passages-container">
+        <!-- Passage 1 -->
+        <div class="passage-card" id="passage1">
+            <div class="passage-title">
+                <div class="passage-title-text">PASSAGE 1: Messaging through time</div>
+                <button class="listen-btn" data-passage="passage1">
+                    <span>▶️</span> استمع للنص
+                </button>
+            </div>
+            <div class="pages">الصفحات 3–5</div>
+            
+            <div class="controls-section">
+                <div class="controls-title">خيارات التحكم:</div>
+                <div class="controls-buttons">
+                    <button class="control-btn" onclick="showAllAnswers('passage1')">
+                        <span>👁️</span> عرض جميع الإجابات
+                    </button>
+                    <button class="control-btn" onclick="hideAllAnswers('passage1')">
+                        <span>🙈</span> إخفاء جميع الإجابات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-content" id="passage1-text">
+                <p>Since the dawn of time, people have been using different ways of communicating at a distance. In ancient times, they used smoke signals and after writing developed, they invented more ingenious methods of delivering messages; for example, sending a message in a bottle. At the turn of the 20th century, bottles were found which had been sent by people who were travelling on board the Titanic. Happier stories have also come to light. In 1956, Ake Viking, a Swede, tossed a letter into the sea, hoping it would reach his future wife. Two years later, he received a letter from a Sicilian girl, Paolina, who had found his bottle and soon after they were married!</p>
+                
+                <p>The invention of the telegraph in 1837 sped up communication dramatically. A criminal, John Tawell, was caught after he had escaped on the train to London. A telegram was sent to the London police, and they were waiting for him when he arrived there.</p>
+                
+                <p>Since the invention of the mobile phone and the Internet, the world has become a different place. People are still sending messages and it usually takes only seconds to deliver them. But are we now forgetting how to communicate face-to-face? Without a doubt there are some challenges, but there are also examples of when the Internet has changed someone's life for the better. Look at Tara Taylor's case, a mother who lives in the USA: when she uploaded a photo of her daughter on social media, a friend spotted a problem with one of the child's eyes. It turned out that the girl had a rare disease, but her sight was saved!</p>
+            </div>
+            
+            <div class="questions-section">
+                <div class="questions-title">
+                    <div class="questions-title-text">أسئلة الفهم</div>
+                    <div style="font-size: 0.9rem; color: #666;">انقر على "عرض الإجابة" للتحقق من إجابتك</div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        <span class="highlight">Quote the sentence</span> which indicates that people have been using types of communicating since thousands of years.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-1')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-1">
+                        "Since the dawn of time, people have been using different ways of communicating at a distance."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        <span class="highlight">Two ways</span> people used to communicate after the development of writing. Mention them.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-2')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-2">
+                        1. Smoke signals<br>
+                        2. Sending a message in a bottle
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        <span class="highlight">Write down</span> the way that people used to communicate before writing developed.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-3')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-3">
+                        Smoke signals
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        <span class="highlight">Quote the sentence</span> which shows the method that people used after writing was developed.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-4')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-4">
+                        "they invented more ingenious methods of delivering messages; for example, sending a message in a bottle."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        <span class="highlight">When</span> were bottles found?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-5')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-5">
+                        At the turn of the 20th century
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        <span class="highlight">Quote the sentence</span> which indicates the reason why Ake Viking tossed a letter into the sea.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-6')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-6">
+                        "hoping it would reach his future wife."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        <span class="highlight">When</span> did Ake receive a letter from the Sicilian girl?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-7')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-7">
+                        Two years later (in 1958)
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">8</span>
+                        <span class="highlight">Mention one example</span> which shows how people made use from the invention of telegraph.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-8')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-8">
+                        A criminal, John Tawell, was caught after he had escaped on the train to London. A telegram was sent to the London police, and they were waiting for him when he arrived there.
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">9</span>
+                        The text states <span class="highlight">two inventions</span> of communicating in 19th century and 20th century. Write them down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-9')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-9">
+                        1. Telegraph (19th century)<br>
+                        2. Mobile phone and Internet (20th century)
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">10</span>
+                        <span class="highlight">Quote the sentence</span> which indicates the result of inventing telegraph.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-10')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-10">
+                        "The invention of the telegraph in 1837 sped up communication dramatically."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">11</span>
+                        <span class="highlight">Write down one example</span> to prove how telegraph sped up communicating.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-11')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-11">
+                        A criminal, John Tawell, was caught after he had escaped on the train to London. A telegram was sent to the London police, and they were waiting for him when he arrived there.
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">12</span>
+                        <span class="highlight">What</span> do the underlined pronouns refer to?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-12')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-12">
+                        (يجب تحديد الضمائر في النص للإجابة على هذا السؤال)
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">13</span>
+                        The writer states <span class="highlight">two modern inventions</span> of communicating. Mention them.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-13')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-13">
+                        1. Mobile phone<br>
+                        2. Internet
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">14</span>
+                        <span class="highlight">Mention one example</span> to prove how the internet changed our lives for better.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-14')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-14">
+                        Look at Tara Taylor's case, a mother who lives in the USA: when she uploaded a photo of her daughter on social media, a friend spotted a problem with one of the child's eyes. It turned out that the girl had a rare disease, but her sight was saved!
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">15</span>
+                        <span class="highlight">Quote the sentence</span> which indicates that sending messages through the internet is fast.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-15')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-15">
+                        "it usually takes only seconds to deliver them."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">16</span>
+                        <span class="highlight">How</span> did the internet change Tara Taylor's life?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-16')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-16">
+                        When she uploaded a photo of her daughter on social media, a friend spotted a problem with one of the child's eyes. It turned out that the girl had a rare disease, but her sight was saved!
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">17</span>
+                        The writer mentions <span class="highlight">a challenge</span> which faces people who use mobile phone and internet.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer1-17')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer1-17">
+                        "But are we now forgetting how to communicate face-to-face?"
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Passage 2 -->
+        <div class="passage-card" id="passage2">
+            <div class="passage-title">
+                <div class="passage-title-text">PASSAGE 2: Making Contact</div>
+                <button class="listen-btn" data-passage="passage2">
+                    <span>▶️</span> استمع للنص
+                </button>
+            </div>
+            <div class="pages">الصفحات 6–9</div>
+            
+            <div class="controls-section">
+                <div class="controls-title">خيارات التحكم:</div>
+                <div class="controls-buttons">
+                    <button class="control-btn" onclick="showAllAnswers('passage2')">
+                        <span>👁️</span> عرض جميع الإجابات
+                    </button>
+                    <button class="control-btn" onclick="hideAllAnswers('passage2')">
+                        <span>🙈</span> إخفاء جميع الإجابات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-content" id="passage2-text">
+                <p>We know that some animals understand basic instructions, allowing travellers to control their horses or camels, for example. But although some of the more intelligent animals can figure out what we want them to do, we have long assumed that communication with – and between – animals must be limited. However, thanks to the work done by the naturalist Jane Goodall since the 1960s, we should take the possibility seriously that some animals can both take in what we are saying and get across complex ideas.</p>
+                
+                <p>As a child, Jane loved reading books about a fictional character called Dr Dolittle, who could talk to animals. Perhaps this is what inspired her to go to Africa when she was in her 20s. Here she came across a scientist who asked Jane if she might want a job observing chimpanzees in the wild. She immediately said yes. She went with her mother to the shores of Lake Tanganyika in Tanzania to start her new job, and it was not long before she made out a group of chimpanzees in the trees around an area now called the Gombe Stream National Park.</p>
+                
+                <p>But how could a young Englishwoman possibly gain the trust of a group of wild chimpanzees? At first, the animals ran away as soon as they saw her. But maybe because she knew very little about these wild animals, it is highly likely that her calmness gained their trust. It was only later that Jane would learn how dangerous they could be. She saw that different groups of chimpanzees had battles in which they tried to wipe out the rival group. But before this, her studies showed her that the chimpanzees could clearly communicate, allowing them to groom and help each other, share food as well as have arguments. Jane pointed out that the animals couldn't communicate using language like people, but they could communicate by touch and sound. Amazingly, she also realised they could use sign language. At this time, people believed that only humans could use tools, but Jane watched chimpanzees using sticks to take ants from a tree, and then used the sticks to feed the ants to their young. Through her work, Jane spelled out to the scientific community for the first time that animals, too, could use tools.</p>
+                
+                <p>Jane went on to write a number of books about her work. As well as explaining chimpanzees' highly developed social behaviour, she taught us that they are omnivores (people used to think they were vegetarian). In 2002, she became a UN Messenger for Peace. In my opinion, Jane Goodall brought about a complete change in the way people understood animals.</p>
+                
+                <p>Since her work in Tanzania, naturalists have continued to study different forms of communication between animals such as whales and elephants, who can pick up sounds made by other whales and elephants over large distances. I feel that we may well learn even more about animal communication in the future.</p>
+            </div>
+            
+            <div class="questions-section">
+                <div class="questions-title">
+                    <div class="questions-title-text">أسئلة الفهم</div>
+                    <div style="font-size: 0.9rem; color: #666;">انقر على "عرض الإجابة" للتحقق من إجابتك</div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        <span class="highlight">What happens</span> when some animals understand basic instructions?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-1')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-1">
+                        Travellers can control their horses or camels.
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        The writer mentions <span class="highlight">some animals</span> who are able to understand basic instructions. Write these two animals down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-2')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-2">
+                        1. Horses<br>
+                        2. Camels
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        The writer mentions <span class="highlight">two features</span> about some animals. Write them down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-3')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-3">
+                        1. They can figure out what we want them to do<br>
+                        2. They can take in what we are saying and get across complex ideas
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        There are <span class="highlight">two assumptions</span> based on Jane's work. Write these two assumptions down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-4')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-4">
+                        1. Some animals can take in what we are saying<br>
+                        2. Some animals can get across complex ideas
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        Jane's work came up with <span class="highlight">two important findings</span>. Mention them.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-5')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-5">
+                        1. Animals can communicate by touch and sound<br>
+                        2. Animals can use tools
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        <span class="highlight">Write down the sentence</span> which indicates the decade when Jane has done her work.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-6')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-6">
+                        "thanks to the work done by the naturalist Jane Goodall since the 1960s"
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        <span class="highlight">Find out a word</span> in the text which means "To solve or understand something."
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-7')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-7">
+                        "figure out"
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">8</span>
+                        <span class="highlight">What could</span> Dr. Dolittle do?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-8')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-8">
+                        He could talk to animals.
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">9</span>
+                        <span class="highlight">Quote the sentence</span> which indicates the type of books that Jane prefer.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-9')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-9">
+                        "As a child, Jane loved reading books about a fictional character called Dr Dolittle"
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">10</span>
+                        <span class="highlight">Write down the sentence</span> which indicates that Dr. Dolittle is an imaginary character.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer2-10')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer2-10">
+                        "a fictional character called Dr Dolittle"
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Passage 3 -->
+        <div class="passage-card" id="passage3">
+            <div class="passage-title">
+                <div class="passage-title-text">PASSAGE 3: Regulated AI is Good for Children</div>
+                <button class="listen-btn" data-passage="passage3">
+                    <span>▶️</span> استمع للنص
+                </button>
+            </div>
+            <div class="pages">الصفحات 10–12</div>
+            
+            <div class="controls-section">
+                <div class="controls-title">خيارات التحكم:</div>
+                <div class="controls-buttons">
+                    <button class="control-btn" onclick="showAllAnswers('passage3')">
+                        <span>👁️</span> عرض جميع الإجابات
+                    </button>
+                    <button class="control-btn" onclick="hideAllAnswers('passage3')">
+                        <span>🙈</span> إخفاء جميع الإجابات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-content" id="passage3-text">
+                <p>Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans. As a result, AI computers can now do amazing things, including writing songs, solving scientific problems and even helping to find cures for diseases. People are also using AI more and more in everyday life and although it might make many aspects of life easier, it could also make things worse, especially for our children.</p>
+                
+                <p>AI is already used by many forms of social media. As with other forms of social media, AI can learn about its users' interests and hobbies, and that includes children. According to the website Net Positive, AI can even identify children's voices. This might mean children are directed to online advertising and content that their parents would not want.</p>
+                
+                <p>However, some countries like Jordan are hoping to use AI sensibly. UNIDO reports that many industries have worked together to create a plan for using AI in the country's development over the next five years. Jordan is in a good position for using AI as it is at the forefront of technology. The people looking into using AI in Jordan are hoping it will help in science, investment and government services. However, there is a danger that this increased use of AI could result in problems with online safety if not controlled. Consequently, the government plans to set up regulations to address these dangers and strictly control how it is used.</p>
+                
+                <p>Of course, some people are worried that students using AI might end up with incorrect work. AI search engines do not always use reliable sources and so information provided by AI might be incomplete or even wrong.</p>
+                
+                <p>We are still at an early stage in the development of AI and there is no doubt it is an exciting form of technology. However, without careful rules to control how it is used, and who it is used by, there are undoubted problems with it. Children themselves might find they are relying on a form of technology that in its present form should not always be trusted. As Time magazine argues in its article in July 2023, unless we start to control how we use AI, 'kids will be the biggest losers.'</p>
+            </div>
+            
+            <div class="questions-section">
+                <div class="questions-title">
+                    <div class="questions-title-text">أسئلة الفهم</div>
+                    <div style="font-size: 0.9rem; color: #666;">انقر على "عرض الإجابة" للتحقق من إجابتك</div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        <span class="highlight">Quote the sentence</span> which indicates the definition of AI.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-1')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-1">
+                        "Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        The writer mentions <span class="highlight">one result</span> of using AI. Write it down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-2')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-2">
+                        AI computers can now do amazing things.
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        The text states <span class="highlight">many things</span> can be done by using AI computer. Write them down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-3')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-3">
+                        1. Writing songs<br>
+                        2. Solving scientific problems<br>
+                        3. Helping to find cures for diseases
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        <span class="highlight">Quote the sentence</span> which indicates that the majority of people use AI daily.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-4')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-4">
+                        "People are also using AI more and more in everyday life"
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        <span class="highlight">How can</span> social media make use from AI?
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-5')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-5">
+                        AI can learn about its users' interests and hobbies, and that includes children. AI can even identify children's voices.
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        The writer states <span class="highlight">two results</span> of making AI identify children's voices. Write these two results down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-6')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-6">
+                        1. Children are directed to online advertising<br>
+                        2. Children are directed to content that their parents would not want
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        <span class="highlight">Quote the sentence</span> which indicates that Jordan is determined to use AI in the near future.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer3-7')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer3-7">
+                        "some countries like Jordan are hoping to use AI sensibly."
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Passage 4 -->
+        <div class="passage-card" id="passage4">
+            <div class="passage-title">
+                <div class="passage-title-text">PASSAGE 4: The Next Lingua Franca</div>
+                <button class="listen-btn" data-passage="passage4">
+                    <span>▶️</span> استمع للنص
+                </button>
+            </div>
+            <div class="pages">الصفحات 12–14</div>
+            
+            <div class="controls-section">
+                <div class="controls-title">خيارات التحكم:</div>
+                <div class="controls-buttons">
+                    <button class="control-btn" onclick="showAllAnswers('passage4')">
+                        <span>👁️</span> عرض جميع الإجابات
+                    </button>
+                    <button class="control-btn" onclick="hideAllAnswers('passage4')">
+                        <span>🙈</span> إخفاء جميع الإجابات
+                    </button>
+                </div>
+            </div>
+            
+            <div class="text-content" id="passage4-text">
+                <p>A recent study in the UK revealed that only about 25% of adults in the UK can hold a conversation in a foreign language. This was attributed to a mixture of cultural reasons and past government policies. However, language learning is now being prioritised in schools. French, Spanish and German are three of the languages identified as the most important.</p>
+                
+                <p>On the other hand, the situation in other countries is different. The vast majority of students at secondary school learn a foreign language, which is often English. English is now a compulsory subject in many primary schools too. Fluency in a foreign language is highly important for a student's future.</p>
+                
+                <p>There are many reasons for this. Firstly, having a good command of a foreign language can help young people be successful in their chosen career. What's more, proficiency in a different language also makes travelling less stressful and fun! Finally, we shouldn't forget that when students learn a foreign language, they are also learning about the culture of the country or countries where it is spoken. This is a great way of promoting global understanding too.</p>
+                
+                <p>However, is English really as crucial as the large number of students of English would suggest? India and China are considered to be the main emerging economies, so it would seem to make sense to study one of the main languages spoken in these countries. The question of which languages will dominate the future is a difficult one to answer. It really depends upon which future we are considering.</p>
+                
+                <p>Take the future of business. Perhaps students are wasting their time by learning French and German, and should be turning their attention to Mandarin, the most spoken language in the world. Reports also suggest Arabic and Spanish will be important languages to do business in.</p>
+                
+                <p>As far as travel is concerned, Chinese is the most spoken language in the world, but as it is complex, it isn't the ideal lingua franca. It is easy to get your message across in a hotel or restaurant in Spanish and French, but neither is as widely spoken or as simple to learn as English. So, English as a vehicle of international communication would seem to be here to stay.</p>
+            </div>
+            
+            <div class="questions-section">
+                <div class="questions-title">
+                    <div class="questions-title-text">أسئلة الفهم</div>
+                    <div style="font-size: 0.9rem; color: #666;">انقر على "عرض الإجابة" للتحقق من إجابتك</div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">1</span>
+                        <span class="highlight">Quote the sentence</span> which indicates that only a quarter of adults in the UK speak more than one language.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-1')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-1">
+                        "A recent study in the UK revealed that only about 25% of adults in the UK can hold a conversation in a foreign language."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">2</span>
+                        <span class="highlight">Two reasons</span> make a small percentage of adults make a conversation in another language. Write these two reasons down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-2')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-2">
+                        1. Cultural reasons<br>
+                        2. Past government policies
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">3</span>
+                        <span class="highlight">Quote the sentence</span> which indicates that schools in UK consider that learning new languages is a necessity.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-3')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-3">
+                        "language learning is now being prioritised in schools."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">4</span>
+                        The text states <span class="highlight">the three most significant languages</span>. Write these languages down.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-4')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-4">
+                        1. French<br>
+                        2. Spanish<br>
+                        3. German
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">5</span>
+                        <span class="highlight">Write down the sentence</span> which shows that English is obligatory in some primary schools.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-5')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-5">
+                        "English is now a compulsory subject in many primary schools too."
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">6</span>
+                        <span class="highlight">Mention the language</span> that most secondary school students learn.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-6')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-6">
+                        English
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <span class="question-number">7</span>
+                        The text mentions <span class="highlight">some reasons</span> why learning a foreign language is crucial. Mention 3 of these reasons.
+                    </div>
+                    <button class="answer-btn" onclick="toggleAnswer('answer4-7')">عرض الإجابة</button>
+                    <div class="answer-content" id="answer4-7">
+                        1. It can help young people be successful in their chosen career.<br>
+                        2. It makes travelling less stressful and fun.<br>
+                        3. It promotes global understanding by learning about other cultures.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="scrollToTop()">
+            <span>↑</span> العودة للأعلى
+        </button>
+        <button class="nav-btn" onclick="window.print()">
+            <span>🖨️</span> طباعة النصوص
+        </button>
+        <button class="nav-btn" onclick="showAllAnswers('all')">
+            <span>👁️</span> عرض كل الإجابات
+        </button>
+        <button class="nav-btn" onclick="hideAllAnswers('all')">
+            <span>🙈</span> إخفاء كل الإجابات
+        </button>
+    </div>
+    
+    <footer>
+        <p>الوحدة الأولى: GET THE MESSAGE - النصوص القرائية</p>
+        <p>المعلم: محمود عوني | High Note 2008</p>
+        <p>جميع الحقوق محفوظة ©</p>
+    </footer>
+    
+    <script>
+        // تعريف كائن للنصوص لتسهيل الوصول إليها
+        const passages = {
+            passage1: `Since the dawn of time, people have been using different ways of communicating at a distance. In ancient times, they used smoke signals and after writing developed, they invented more ingenious methods of delivering messages; for example, sending a message in a bottle. At the turn of the 20th century, bottles were found which had been sent by people who were travelling on board the Titanic. Happier stories have also come to light. In 1956, Ake Viking, a Swede, tossed a letter into the sea, hoping it would reach his future wife. Two years later, he received a letter from a Sicilian girl, Paolina, who had found his bottle and soon after they were married!
+
+The invention of the telegraph in 1837 sped up communication dramatically. A criminal, John Tawell, was caught after he had escaped on the train to London. A telegram was sent to the London police, and they were waiting for him when he arrived there.
+
+Since the invention of the mobile phone and the Internet, the world has become a different place. People are still sending messages and it usually takes only seconds to deliver them. But are we now forgetting how to communicate face-to-face? Without a doubt there are some challenges, but there are also examples of when the Internet has changed someone's life for the better. Look at Tara Taylor's case, a mother who lives in the USA: when she uploaded a photo of her daughter on social media, a friend spotted a problem with one of the child's eyes. It turned out that the girl had a rare disease, but her sight was saved!`,
+
+            passage2: `We know that some animals understand basic instructions, allowing travellers to control their horses or camels, for example. But although some of the more intelligent animals can figure out what we want them to do, we have long assumed that communication with – and between – animals must be limited. However, thanks to the work done by the naturalist Jane Goodall since the 1960s, we should take the possibility seriously that some animals can both take in what we are saying and get across complex ideas.
+
+As a child, Jane loved reading books about a fictional character called Dr Dolittle, who could talk to animals. Perhaps this is what inspired her to go to Africa when she was in her 20s. Here she came across a scientist who asked Jane if she might want a job observing chimpanzees in the wild. She immediately said yes. She went with her mother to the shores of Lake Tanganyika in Tanzania to start her new job, and it was not long before she made out a group of chimpanzees in the trees around an area now called the Gombe Stream National Park.
+
+But how could a young Englishwoman possibly gain the trust of a group of wild chimpanzees? At first, the animals ran away as soon as they saw her. But maybe because she knew very little about these wild animals, it is highly likely that her calmness gained their trust. It was only later that Jane would learn how dangerous they could be. She saw that different groups of chimpanzees had battles in which they tried to wipe out the rival group. But before this, her studies showed her that the chimpanzees could clearly communicate, allowing them to groom and help each other, share food as well as have arguments. Jane pointed out that the animals couldn't communicate using language like people, but they could communicate by touch and sound. Amazingly, she also realised they could use sign language. At this time, people believed that only humans could use tools, but Jane watched chimpanzees using sticks to take ants from a tree, and then used the sticks to feed the ants to their young. Through her work, Jane spelled out to the scientific community for the first time that animals, too, could use tools.
+
+Jane went on to write a number of books about her work. As well as explaining chimpanzees' highly developed social behaviour, she taught us that they are omnivores (people used to think they were vegetarian). In 2002, she became a UN Messenger for Peace. In my opinion, Jane Goodall brought about a complete change in the way people understood animals.
+
+Since her work in Tanzania, naturalists have continued to study different forms of communication between animals such as whales and elephants, who can pick up sounds made by other whales and elephants over large distances. I feel that we may well learn even more about animal communication in the future.`,
+
+            passage3: `Artificial Intelligence (AI) refers to how computers can do tasks that are usually done by intelligent humans. As a result, AI computers can now do amazing things, including writing songs, solving scientific problems and even helping to find cures for diseases. People are also using AI more and more in everyday life and although it might make many aspects of life easier, it could also make things worse, especially for our children.
+
+AI is already used by many forms of social media. As with other forms of social media, AI can learn about its users' interests and hobbies, and that includes children. According to the website Net Positive, AI can even identify children's voices. This might mean children are directed to online advertising and content that their parents would not want.
+
+However, some countries like Jordan are hoping to use AI sensibly. UNIDO reports that many industries have worked together to create a plan for using AI in the country's development over the next five years. Jordan is in a good position for using AI as it is at the forefront of technology. The people looking into using AI in Jordan are hoping it will help in science, investment and government services. However, there is a danger that this increased use of AI could result in problems with online safety if not controlled. Consequently, the government plans to set up regulations to address these dangers and strictly control how it is used.
+
+Of course, some people are worried that students using AI might end up with incorrect work. AI search engines do not always use reliable sources and so information provided by AI might be incomplete or even wrong.
+
+We are still at an early stage in the development of AI and there is no doubt it is an exciting form of technology. However, without careful rules to control how it is used, and who it is used by, there are undoubted problems with it. Children themselves might find they are relying on a form of technology that in its present form should not always be trusted. As Time magazine argues in its article in July 2023, unless we start to control how we use AI, 'kids will be the biggest losers.'`,
+
+            passage4: `A recent study in the UK revealed that only about 25% of adults in the UK can hold a conversation in a foreign language. This was attributed to a mixture of cultural reasons and past government policies. However, language learning is now being prioritised in schools. French, Spanish and German are three of the languages identified as the most important.
+
+On the other hand, the situation in other countries is different. The vast majority of students at secondary school learn a foreign language, which is often English. English is now a compulsory subject in many primary schools too. Fluency in a foreign language is highly important for a student's future.
+
+There are many reasons for this. Firstly, having a good command of a foreign language can help young people be successful in their chosen career. What's more, proficiency in a different language also makes travelling less stressful and fun! Finally, we shouldn't forget that when students learn a foreign language, they are also learning about the culture of the country or countries where it is spoken. This is a great way of promoting global understanding too.
+
+However, is English really as crucial as the large number of students of English would suggest? India and China are considered to be the main emerging economies, so it would seem to make sense to study one of the main languages spoken in these countries. The question of which languages will dominate the future is a difficult one to answer. It really depends upon which future we are considering.
+
+Take the future of business. Perhaps students are wasting their time by learning French and German, and should be turning their attention to Mandarin, the most spoken language in the world. Reports also suggest Arabic and Spanish will be important languages to do business in.
+
+As far as travel is concerned, Chinese is the most spoken language in the world, but as it is complex, it isn't the ideal lingua franca. It is easy to get your message across in a hotel or restaurant in Spanish and French, but neither is as widely spoken or as simple to learn as English. So, English as a vehicle of international communication would seem to be here to stay.`
+        };
+
+        // متغير لتتبع ما إذا كان الصوت قيد التشغيل
+        let isPlaying = false;
+        let currentUtterance = null;
+
+        // تهيئة أزرار الاستماع
+        document.querySelectorAll('.listen-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const passageId = this.getAttribute('data-passage');
+                
+                // إذا كان الصوت قيد التشغيل، أوقفه
+                if (isPlaying && currentUtterance) {
+                    speechSynthesis.cancel();
+                    isPlaying = false;
+                    updatePlayButtons();
+                    return;
+                }
+                
+                // تشغيل النص
+                playPassage(passageId, this);
+            });
+        });
+
+        // دالة لتشغيل النص
+        function playPassage(passageId, button) {
+            if (!('speechSynthesis' in window)) {
+                alert('عذرًا، هذه الميزة غير مدعومة في متصفحك. حاول استخدام متصفح حديث مثل Chrome أو Edge.');
+                return;
+            }
+            
+            const text = passages[passageId];
+            
+            if (!text) {
+                alert('النص غير موجود');
+                return;
+            }
+            
+            // إيقاف أي صوت قيد التشغيل
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+            }
+            
+            // إنشاء كائن النطق
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            
+            // تعيين اللغة (الإنجليزية)
+            currentUtterance.lang = 'en-US';
+            
+            // ضبط سرعة الصوت (بطيء)
+            currentUtterance.rate = 0.8;
+            
+            // ضبط درجة الصوت
+            currentUtterance.pitch = 1;
+            
+            // ضبط مستوى الصوت
+            currentUtterance.volume = 1;
+            
+            // عند بدء التشغيل
+            currentUtterance.onstart = function() {
+                isPlaying = true;
+                updatePlayButtons();
+                button.classList.add('playing');
+                button.innerHTML = '<span>⏸️</span> إيقاف الصوت';
+            };
+            
+            // عند الانتهاء من التشغيل
+            currentUtterance.onend = function() {
+                isPlaying = false;
+                updatePlayButtons();
+                button.classList.remove('playing');
+                button.innerHTML = '<span>▶️</span> استمع للنص';
+            };
+            
+            // عند حدوث خطأ
+            currentUtterance.onerror = function(event) {
+                console.error('حدث خطأ في تشغيل الصوت:', event);
+                isPlaying = false;
+                updatePlayButtons();
+                button.classList.remove('playing');
+                button.innerHTML = '<span>▶️</span> استمع للنص';
+                
+                if (event.error === 'interrupted') {
+                    // تمت المقاطعة عمداً، لا حاجة لإظهار رسالة خطأ
+                    return;
+                }
+                
+                alert('حدث خطأ في تشغيل الصوت. يرجى التأكد من دعم المتصفح لهذه الميزة.');
+            };
+            
+            // بدء التشغيل
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        // تحديث حالة أزرار التشغيل
+        function updatePlayButtons() {
+            document.querySelectorAll('.listen-btn').forEach(btn => {
+                if (!isPlaying) {
+                    btn.classList.remove('playing');
+                    btn.innerHTML = '<span>▶️</span> استمع للنص';
+                }
+            });
+        }
+
+        // إيقاف الصوت عند ترك الصفحة
+        window.addEventListener('beforeunload', function() {
+            if (isPlaying && currentUtterance) {
+                speechSynthesis.cancel();
+            }
+        });
+
+        // دالة لعرض/إخفاء الإجابة
+        function toggleAnswer(answerId) {
+            const answerElement = document.getElementById(answerId);
+            answerElement.classList.toggle('show');
+            
+            // تحديث نص الزر
+            const button = answerElement.previousElementSibling;
+            if (answerElement.classList.contains('show')) {
+                button.textContent = 'إخفاء الإجابة';
+            } else {
+                button.textContent = 'عرض الإجابة';
+            }
+        }
+
+        // دالة لعرض جميع إجابات قسم معين
+        function showAllAnswers(passageId) {
+            if (passageId === 'all') {
+                // عرض كل الإجابات في الصفحة
+                document.querySelectorAll('.answer-content').forEach(answer => {
+                    answer.classList.add('show');
+                    const button = answer.previousElementSibling;
+                    if (button) {
+                        button.textContent = 'إخفاء الإجابة';
+                    }
+                });
+            } else {
+                // عرض إجابات قسم معين فقط
+                const passageElement = document.getElementById(passageId);
+                passageElement.querySelectorAll('.answer-content').forEach(answer => {
+                    answer.classList.add('show');
+                    const button = answer.previousElementSibling;
+                    if (button) {
+                        button.textContent = 'إخفاء الإجابة';
+                    }
+                });
+            }
+        }
+
+        // دالة لإخفاء جميع إجابات قسم معين
+        function hideAllAnswers(passageId) {
+            if (passageId === 'all') {
+                // إخفاء كل الإجابات في الصفحة
+                document.querySelectorAll('.answer-content').forEach(answer => {
+                    answer.classList.remove('show');
+                    const button = answer.previousElementSibling;
+                    if (button) {
+                        button.textContent = 'عرض الإجابة';
+                    }
+                });
+            } else {
+                // إخفاء إجابات قسم معين فقط
+                const passageElement = document.getElementById(passageId);
+                passageElement.querySelectorAll('.answer-content').forEach(answer => {
+                    answer.classList.remove('show');
+                    const button = answer.previousElementSibling;
+                    if (button) {
+                        button.textContent = 'عرض الإجابة';
+                    }
+                });
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Scroll to top function
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Add animation to passage cards when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Set initial state for animation
+        document.querySelectorAll('.passage-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
